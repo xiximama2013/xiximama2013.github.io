@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一水说 - 个人主页</title>
+  <style>
+    /* ===== 基础重置 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #4a3728;
+      background: #fefaf6;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== 导航栏 ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,252,248,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8dcd0;
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-size: 1.2rem; font-weight: 700; color: #c9764a; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.92rem; color: #6b5a4a; transition: color 0.2s; }
+    .nav-links a:hover { color: #c9764a; }
+    .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #333; }
+
+    /* ===== 通用区块 ===== */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      text-align: center; font-size: 1.8rem; font-weight: 700;
+      color: #1a1a1a; margin-bottom: 12px;
+    }
+    .section-subtitle { text-align: center; color: #888; margin-bottom: 48px; font-size: 0.95rem; }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 140px 24px 100px;
+      background: linear-gradient(160deg, rgba(254,245,238,0.7) 0%, rgba(254,250,246,0.65) 40%, rgba(253,243,232,0.7) 100%);
+      text-align: center;
+    }
+    /* --- 头像照片 + 动画光环 --- */
+    .hero-avatar-wrap {
+      position: relative;
+      width: 140px; height: 140px;
+      margin: 0 auto 28px;
+    }
+    .hero-avatar-img {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: absolute; top: 10px; left: 10px;
+      z-index: 2;
+      border: 3px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 30px rgba(180,120,70,0.35);
+      animation: avatarBreathe 3s ease-in-out infinite;
+    }
+    @keyframes avatarBreathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(180,120,70,0.35); }
+      50% { transform: scale(1.03); box-shadow: 0 0 50px rgba(200,140,80,0.5); }
+    }
+    /* 旋转光环 */
+    .avatar-ring {
+      position: absolute; top: -4px; left: -4px;
+      width: 148px; height: 148px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #c9764a, #e8b88a, #d4895a, #f0d0a0, #c9764a,
+        #e0a870, #d4895a, #e8b88a, #c9764a
+      );
+      animation: ringRotate 5s linear infinite;
+      z-index: 1;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute; top: 3px; left: 3px;
+      width: 142px; height: 142px;
+      border-radius: 50%;
+      background: rgba(254,250,246,0.7);
+      z-index: 1;
+    }
+    @keyframes ringRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* 头像周围闪烁粒子 */
+    .avatar-sparkle {
+      position: absolute; z-index: 3;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #f0c888;
+      box-shadow: 0 0 6px #f0c888, 0 0 12px rgba(240,200,136,0.5);
+      animation: sparkleOrbit 4s ease-in-out infinite;
+    }
+    .s1 { top: 50%; left: -6px; animation-delay: 0s; }
+    .s2 { top: -6px; left: 50%; animation-delay: -1s; }
+    .s3 { top: 50%; right: -6px; animation-delay: -2s; }
+    .s4 { bottom: -6px; left: 50%; animation-delay: -3s; }
+    @keyframes sparkleOrbit {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(2.5); opacity: 1; }
+    }
+    .hero h1 { font-size: 2.4rem; font-weight: 800; color: #3d2e1e; margin-bottom: 6px; }
+    .hero .tagline { font-size: 1rem; color: #8b7355; margin-bottom: 16px; }
+    .hero .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
+    .badge {
+      display: inline-block; padding: 5px 14px;
+      background: #fff; border: 1px solid #e8d5c4; border-radius: 20px;
+      font-size: 0.85rem; color: #8b5a3c;
+    }
+    .hero .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 10px 28px; border-radius: 24px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: all 0.25s; border: none;
+    }
+    .btn-primary { background: #c9764a; color: #fff; }
+    .btn-primary:hover { background: #b5623a; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(201,118,74,0.3); }
+    .btn-outline { background: #fff; color: #c9764a; border: 1.5px solid #c9764a; }
+    .btn-outline:hover { background: #fef5ee; }
+
+    /* ===== 关于我 ===== */
+    .about { background: rgba(255,255,255,0.85); }
+    .about-content { display: flex; gap: 48px; align-items: flex-start; }
+    .about-photo { flex-shrink: 0; }
+    .about-photo-frame {
+      position: relative;
+      width: 200px; height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(160,110,60,0.25);
+      animation: photoFloat 4s ease-in-out infinite;
+      border: 4px solid #fff;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 70%, rgba(200,150,100,0.15));
+      pointer-events: none;
+    }
+    .about-photo-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .about-photo-frame:hover .about-photo-img {
+      transform: scale(1.05);
+    }
+    @keyframes photoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .about-text { flex: 1; }
+    .about-text p { margin-bottom: 16px; color: #6b5a4a; }
+    .about-highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .highlight-item {
+      text-align: center; padding: 20px 12px;
+      background: #fef8f2; border-radius: 12px;
+    }
+    .highlight-item .num { font-size: 1.6rem; font-weight: 800; color: #c9764a; }
+    .highlight-item .label { font-size: 0.82rem; color: #8b7a6a; margin-top: 4px; }
+
+    /* ===== 时间线 ===== */
+    .timeline { background: rgba(254,250,246,0.82); }
+    .timeline-container { position: relative; padding-left: 40px; }
+    .timeline-container::before {
+      content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, #c9764a, #e8d5c4);
+    }
+    .tl-item { position: relative; margin-bottom: 36px; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -31px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #c9764a; border: 3px solid #fef5ee;
+    }
+    .tl-year { font-size: 0.82rem; color: #c9764a; font-weight: 700; margin-bottom: 4px; }
+    .tl-title { font-size: 1.05rem; font-weight: 700; color: #3d2e1e; margin-bottom: 4px; }
+    .tl-desc { font-size: 0.9rem; color: #8b7a6a; }
+
+    /* ===== 成果 ===== */
+    .achievements { background: rgba(255,255,255,0.85); }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .ach-card {
+      padding: 28px 24px; border-radius: 14px;
+      background: #fefaf6; border: 1px solid #f0e4d8;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .ach-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(140,100,60,0.08); }
+    .ach-icon { font-size: 2rem; margin-bottom: 14px; }
+    .ach-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: #3d2e1e; }
+    .ach-card p { font-size: 0.9rem; color: #8b7a6a; }
+
+    /* ===== 产品展示 ===== */
+    .products { background: rgba(254,250,246,0.82); }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .prod-card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      border: 1px solid #f0e4d8;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(140,100,60,0.08); }
+    .prod-video {
+      aspect-ratio: 16/9; background: #f5ede3;
+      display: flex; align-items: center; justify-content: center;
+      color: #8b7a6a; font-size: 0.9rem; text-align: center; padding: 16px;
+    }
+    .prod-video iframe { width: 100%; height: 100%; border: none; }
+    .prod-info { padding: 20px; }
+    .prod-info h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: #3d2e1e; }
+    .prod-info p { font-size: 0.88rem; color: #8b7a6a; margin-bottom: 12px; }
+    .prod-tag { display: inline-block; padding: 3px 10px; background: #fef5ee; color: #c9764a; border-radius: 12px; font-size: 0.78rem; }
+
+    /* ===== 联系我 ===== */
+    .contact { background: rgba(255,255,255,0.85); }
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: #444; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #e0d8cc;
+      border-radius: 10px; font-size: 0.95rem; font-family: inherit;
+      transition: border-color 0.25s; outline: none; background: #fefaf6;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: #c9764a; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .contact-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: #3d2e1e; }
+    .contact-info p { color: #8b7a6a; margin-bottom: 20px; font-size: 0.92rem; }
+    .social-links { display: flex; flex-direction: column; gap: 12px; }
+    .social-link {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      background: #fefaf6; border-radius: 10px; border: 1px solid #f0e4d8;
+      transition: background 0.2s;
+    }
+    .social-link:hover { background: #fef5ee; }
+    .social-link .s-icon { font-size: 1.4rem; }
+    .social-link .s-label { font-weight: 600; font-size: 0.92rem; }
+    .social-link .s-desc { font-size: 0.8rem; color: #999; }
+
+    /* ===== Footer ===== */
+    footer { text-align: center; padding: 32px 24px; background: rgba(254,250,246,0.85); border-top: 1px solid #f0e4d8; color: #a09080; font-size: 0.85rem; }
+
+    /* ===== 返回顶部 ===== */
+    .back-top {
+      position: fixed; bottom: 28px; right: 28px; z-index: 99;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: #c9764a; color: #fff; border: none;
+      font-size: 1.2rem; cursor: pointer;
+      opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: all 0.3s;
+      box-shadow: 0 4px 14px rgba(201,118,74,0.35);
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 56px; left: 0; right: 0; background: #fff; padding: 16px 24px; gap: 14px; border-bottom: 1px solid #e8dcd0; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero { padding: 120px 20px 80px; }
+      section { padding: 60px 20px; }
+      .about-content { flex-direction: column; }
+      .about-highlights { grid-template-columns: repeat(2, 1fr); }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .ach-grid, .prod-grid { grid-template-columns: 1fr; }
+      .timeline-container { padding-left: 32px; }
+      .tl-item::before { left: -25px; }
+    }
+
+    /* ================================================================ */
+    /*  背景动画系统 — 读书 · 财务 · 自然风光 三主题融合                */
+    /* ================================================================ */
+
+    /* --- 场景容器 --- */
+    .bg-scene {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* --- 远山层 (自然风光) --- */
+    .bg-mountains {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 45vh;
+    }
+    .mountain {
+      position: absolute; bottom: 0; border-radius: 50%;
+      background: linear-gradient(to top, rgba(180,140,105,0.22), rgba(200,155,115,0.04));
+      animation: mountainBreathe 8s ease-in-out infinite;
+    }
+    .m1 { width: 140%; height: 360px; left: -20%; bottom: -180px; animation-delay: 0s; }
+    .m2 {
+      width: 110%; height: 280px; left: 15%; bottom: -140px; animation-delay: 1.5s;
+      background: linear-gradient(to top, rgba(160,120,85,0.18), rgba(190,140,100,0.03));
+    }
+    .m3 { width: 90%; height: 220px; left: -10%; bottom: -110px; animation-delay: 3s; }
+    .m4 {
+      width: 100%; height: 180px; left: 35%; bottom: -90px; animation-delay: 4.5s;
+      background: linear-gradient(to top, rgba(170,130,95,0.15), rgba(195,145,105,0.02));
+    }
+    @keyframes mountainBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.04) translateY(-6px); }
+    }
+
+    /* --- 云雾层 --- */
+    .bg-clouds { position: absolute; inset: 0; }
+    .cloud {
+      position: absolute; background: rgba(255,250,242,0.45);
+      border-radius: 50%; filter: blur(18px);
+    }
+    .cloud::before, .cloud::after {
+      content: ''; position: absolute; background: inherit; border-radius: 50%;
+    }
+    .c1 {
+      width: 180px; height: 50px; top: 12%; left: -10%;
+      animation: cloudDrift 28s linear infinite;
+    }
+    .c1::before { width: 70px; height: 70px; top: -35px; left: 40px; }
+    .c1::after  { width: 90px; height: 60px; top: -25px; left: 80px; }
+    .c2 {
+      width: 220px; height: 55px; top: 25%; left: 60%;
+      animation: cloudDrift 34s linear infinite; animation-delay: -10s;
+      opacity: 0.7;
+    }
+    .c2::before { width: 80px; height: 80px; top: -40px; left: 50px; }
+    .c2::after  { width: 100px; height: 65px; top: -30px; left: 100px; }
+    .c3 {
+      width: 150px; height: 40px; top: 8%; left: 40%;
+      animation: cloudDrift 24s linear infinite; animation-delay: -18s;
+      opacity: 0.55;
+    }
+    .c3::before { width: 55px; height: 55px; top: -28px; left: 30px; }
+    .c3::after  { width: 70px; height: 50px; top: -20px; left: 65px; }
+    @keyframes cloudDrift {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(140vw); }
+    }
+
+    /* --- 流水波纹 --- */
+    .water-ripple {
+      position: absolute; bottom: 8%; left: -5%; width: 110%;
+      height: 40px; opacity: 0.3;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent, transparent 40px,
+        rgba(180,140,100,0.3) 40px, rgba(180,140,100,0.3) 42px
+      );
+      animation: rippleFlow 6s linear infinite;
+    }
+    .water-ripple:nth-child(2) { bottom: 4%; opacity: 0.2; animation-delay: -2s; animation-duration: 8s; }
+    .water-ripple:nth-child(3) { bottom: 2%; opacity: 0.15; animation-delay: -4s; animation-duration: 10s; }
+
+    @keyframes rippleFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-80px); }
+    }
+
+    /* --- 漂浮主题元素 --- */
+    .floating-elements { position: absolute; inset: 0; }
+
+    .float-item {
+      position: absolute; opacity: 0.18;
+      animation: floatDrift 12s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes floatDrift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-18px) rotate(2deg); }
+      50%  { transform: translateY(-8px) rotate(-1deg); }
+      75%  { transform: translateY(-22px) rotate(1deg); }
+    }
+
+    /* --- 书本元素 (读书) --- */
+    .float-book {
+      width: 38px; height: 28px;
+      background: linear-gradient(135deg, #d4a574, #c0855a);
+      border-radius: 3px 6px 6px 3px;
+      position: relative;
+      box-shadow: 2px 2px 4px rgba(140,100,60,0.2);
+    }
+    .float-book::after {
+      content: '';
+      position: absolute; left: 2px; top: 2px; bottom: 2px; width: 2px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 1px;
+    }
+    .float-book::before {
+      content: '';
+      position: absolute; right: 2px; top: 0; bottom: 0; width: 10px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* --- 财务图表元素 --- */
+    .float-chart {
+      display: flex; align-items: flex-end; gap: 4px; height: 36px;
+    }
+    .float-chart .bar {
+      width: 6px; border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, #c0855a, #d4a574);
+    }
+    .bar:nth-child(1) { height: 60%; }
+    .bar:nth-child(2) { height: 85%; animation: barPulse 2.5s ease-in-out infinite; }
+    .bar:nth-child(3) { height: 45%; }
+    .bar:nth-child(4) { height: 100%; animation: barPulse 3s ease-in-out infinite 0.5s; }
+    @keyframes barPulse {
+      0%, 100% { height: 85%; }
+      50% { height: 55%; }
+    }
+
+    /* --- 树叶元素 (自然) --- */
+    .float-leaf {
+      width: 14px; height: 20px;
+      background: linear-gradient(135deg, #c8a87c, #a08060);
+      border-radius: 50% 0 50% 0;
+      transform: rotate(30deg);
+    }
+
+    /* --- 飞鸟 --- */
+    .float-bird {
+      width: 0; height: 0; position: relative;
+      color: rgba(140,110,75,0.25);
+    }
+    .float-bird::before {
+      content: ''; position: absolute;
+      width: 16px; height: 6px;
+      border-top: 2px solid rgba(140,110,75,0.3);
+      border-radius: 50%;
+      animation: birdFlap 0.8s ease-in-out infinite;
+    }
+    @keyframes birdFlap {
+      0%, 100% { transform: scaleY(1) rotate(-8deg); }
+      50% { transform: scaleY(0.3) rotate(8deg); }
+    }
+
+    /* --- 算盘珠 --- */
+    .float-abacus {
+      display: flex; gap: 3px; flex-direction: column;
+    }
+    .float-abacus .bead-row { display: flex; gap: 3px; }
+    .float-abacus .bead {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #e8c9a0, #b88050);
+      box-shadow: 1px 1px 2px rgba(140,100,60,0.3);
+    }
+
+    /* --- 各元素位置与动画变体 --- */
+    .fi1  { top: 15%; left: 5%;  animation-delay: 0s;    animation-duration: 13s; }
+    .fi2  { top: 30%; left: 88%; animation-delay: -2s;   animation-duration: 14s; }
+    .fi3  { top: 55%; left: 7%;  animation-delay: -4s;   animation-duration: 15s; opacity: 0.14; }
+    .fi4  { top: 70%; left: 85%; animation-delay: -6s;   animation-duration: 12s; opacity: 0.2; }
+    .fi5  { top: 18%; left: 78%; animation-delay: -1s;   animation-duration: 16s; opacity: 0.15; }
+    .fi6  { top: 42%; left: 12%; animation-delay: -3s;   animation-duration: 13s; opacity: 0.22; }
+    .fi7  { top: 62%; left: 92%; animation-delay: -5s;   animation-duration: 17s; opacity: 0.16; }
+    .fi8  { top: 78%; left: 15%; animation-delay: -7s;   animation-duration: 14s; opacity: 0.2; }
+    .fi9  { top: 85%; left: 50%; animation-delay: -3.5s; animation-duration: 11s; opacity: 0.13; }
+
+    /* --- 光粒子 --- */
+    .bg-particles { position: absolute; inset: 0; }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(220,170,110,0.5);
+      animation: particleRise 8s linear infinite;
+    }
+    @keyframes particleRise {
+      0%   { transform: translateY(0) translateX(0) scale(1);   opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.1; }
+      100% { transform: translateY(-100vh) translateX(40px) scale(0.3); opacity: 0; }
+    }
+    .p1  { top: 90%; left: 10%; animation-delay: 0s;    animation-duration: 9s; }
+    .p2  { top: 85%; left: 25%; animation-delay: -2s;   animation-duration: 7s; }
+    .p3  { top: 92%; left: 40%; animation-delay: -4s;   animation-duration: 10s; }
+    .p4  { top: 88%; left: 55%; animation-delay: -1s;   animation-duration: 8s; }
+    .p5  { top: 95%; left: 70%; animation-delay: -5s;   animation-duration: 9s; }
+    .p6  { top: 90%; left: 82%; animation-delay: -3s;   animation-duration: 7s; }
+    .p7  { top: 87%; left: 92%; animation-delay: -6s;   animation-duration: 11s; }
+    .p8  { top: 93%; left: 34%; animation-delay: -7s;   animation-duration: 8s; }
+    .p9  { top: 89%; left: 65%; animation-delay: -2.5s; animation-duration: 10s; }
+    .p10 { top: 91%; left: 48%; animation-delay: -5.5s; animation-duration: 9s; }
+
+    /* --- 太阳光晕 --- */
+    .sun-glow {
+      position: absolute; top: -60px; right: 10%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(240,200,140,0.25), transparent 70%);
+      border-radius: 50%;
+      animation: sunPulse 6s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: scale(1);   opacity: 0.6; }
+      50%      { transform: scale(1.3); opacity: 0.9; }
+    }
+
+    /* --- 枫叶飘落 --- */
+    .falling-leaf {
+      position: absolute;
+      width: 10px; height: 14px;
+      background: linear-gradient(135deg, #d4a574, #b87850);
+      border-radius: 50% 0 50% 0;
+      opacity: 0.2;
+      animation: leafFall 10s linear infinite;
+    }
+    @keyframes leafFall {
+      0%   { transform: translateY(-40px) rotate(0deg) translateX(0);    opacity: 0; }
+      10%  { opacity: 0.25; }
+      90%  { opacity: 0.1; }
+      100% { transform: translateY(105vh) rotate(540deg) translateX(60px); opacity: 0; }
+    }
+    .lf1 { top: -5%; left: 8%;  animation-delay: 0s;   animation-duration: 11s; }
+    .lf2 { top: -8%; left: 30%; animation-delay: -3s;  animation-duration: 13s; width: 8px; height: 12px; }
+    .lf3 { top: -3%; left: 55%; animation-delay: -6s;  animation-duration: 12s; }
+    .lf4 { top: -6%; left: 75%; animation-delay: -1.5s; animation-duration: 14s; width: 7px; height: 11px; }
+    .lf5 { top: -4%; left: 90%; animation-delay: -8s;  animation-duration: 11.5s; }
+    .lf6 { top: -7%; left: 18%; animation-delay: -4.5s; animation-duration: 12.5s; width: 9px; height: 13px; }
+
+    /* ================================================================ */
+    /*  动画人物 / 吉祥物 装饰系统                                      */
+    /* ================================================================ */
+
+    /* --- 章节小吉祥物（圆脸角色）--- */
+    .section-mascot {
+      display: inline-block; vertical-align: middle;
+      width: 50px; height: 50px; position: relative;
+      margin-right: 10px; margin-top: -4px;
+      animation: mascotFloat 3s ease-in-out infinite;
+    }
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .mascot-face {
+      width: 48px; height: 48px;
+      background: radial-gradient(circle at 40% 35%, #f8e0c8, #e0b080);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(160,110,60,0.25);
+    }
+    .mascot-face::before {
+      content: '';
+      position: absolute; top: 16px; left: 10px; width: 28px; height: 6px;
+      background: radial-gradient(circle, #6b4226 2px, transparent 3px);
+      background-size: 8px 8px;
+      background-position: 2px 0, 18px 0;
+      background-repeat: no-repeat;
+    }
+    .mascot-face::after {
+      content: '';
+      position: absolute; bottom: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 6px;
+      border-bottom: 2.5px solid #a07050;
+      border-radius: 0 0 50% 50%;
+    }
+    /* 吉祥物脸红 */
+    .mascot-blush {
+      position: absolute; top: 22px;
+      width: 8px; height: 5px; border-radius: 50%;
+      background: rgba(240,160,140,0.6);
+    }
+    .mascot-blush.l { left: 4px; }
+    .mascot-blush.r { right: 4px; }
+
+    /* 吉祥物配饰：书本 */
+    .mascot-book {
+      position: absolute; bottom: -2px; left: 50%;
+      transform: translateX(-50%);
+      width: 28px; height: 18px;
+      background: linear-gradient(135deg, #d4a574, #b87850);
+      border-radius: 2px 6px 6px 2px;
+      animation: bookWiggle 2s ease-in-out infinite;
+    }
+    .mascot-book::after {
+      content: ''; position: absolute;
+      left: 2px; top: 2px; bottom: 2px; width: 2px;
+      background: rgba(255,255,255,0.4);
+    }
+    @keyframes bookWiggle {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-50%) rotate(-4deg); }
+      75% { transform: translateX(-50%) rotate(4deg); }
+    }
+
+    /* 吉祥物配饰：算盘 */
+    .mascot-abacus {
+      position: absolute; bottom: -4px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 2px;
+      animation: abacusBounce 1.5s ease-in-out infinite;
+    }
+    .mascot-abacus .ma-bead {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0d0a0, #c08050);
+    }
+    @keyframes abacusBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-3px); }
+    }
+
+    /* 吉祥物配饰：铅笔 */
+    .mascot-pencil {
+      position: absolute; bottom: -6px; right: -2px;
+      width: 6px; height: 22px;
+      background: linear-gradient(to bottom, #e8b060, #c08040, #333 60%, #f0c060 60%);
+      border-radius: 1px;
+      transform: rotate(25deg);
+      animation: pencilWrite 2.5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes pencilWrite {
+      0%, 100% { transform: rotate(25deg); }
+      50% { transform: rotate(35deg) translateX(2px); }
+    }
+
+    /* 吉祥物配饰：放大镜 */
+    .mascot-glass {
+      position: absolute; top: -8px; right: -10px;
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2.5px solid #b88050;
+      background: rgba(220,200,170,0.3);
+      animation: glassSearch 3s ease-in-out infinite;
+    }
+    .mascot-glass::after {
+      content: ''; position: absolute;
+      bottom: -4px; right: -2px;
+      width: 8px; height: 2.5px;
+      background: #b88050;
+      border-radius: 1px;
+      transform: rotate(45deg);
+    }
+    @keyframes glassSearch {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(4px, -4px); }
+    }
+
+    /* --- 大型背景角色元素 --- */
+    .bg-character {
+      position: absolute; pointer-events: none;
+      opacity: 0.12;
+      animation: charDrift 20s ease-in-out infinite;
+    }
+    @keyframes charDrift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25%  { transform: translate(20px, -30px) rotate(3deg); }
+      50%  { transform: translate(-10px, -15px) rotate(-2deg); }
+      75%  { transform: translate(15px, -40px) rotate(1deg); }
+    }
+
+    /* 读书小人 */
+    .char-reader {
+      width: 50px; height: 60px;
+    }
+    .char-reader .cr-head {
+      width: 18px; height: 18px; background: #d4a574;
+      border-radius: 50%; margin: 0 auto 2px;
+      position: relative;
+    }
+    .char-reader .cr-head::before {
+      content: '';
+      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 8px; background: #d4a574; border-radius: 2px;
+    }
+    .char-reader .cr-book {
+      width: 26px; height: 18px;
+      background: linear-gradient(to right, #e8c9a0 50%, #d4a574 50%);
+      border-radius: 2px; margin: 0 auto;
+      animation: bookOpen 3s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    @keyframes bookOpen {
+      0%, 100% { transform: rotateY(0deg); }
+      45% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+      95% { transform: rotateY(180deg); }
+    }
+    .char-reader .cr-body {
+      width: 22px; height: 26px;
+      background: linear-gradient(to bottom, #c9764a, #b06038);
+      border-radius: 4px 4px 6px 6px; margin: 1px auto;
+    }
+
+    /* 工作小人（财务） */
+    .char-worker {
+      width: 50px; height: 60px;
+    }
+    .char-worker .cw-head {
+      width: 18px; height: 18px; background: #d4a574;
+      border-radius: 50%; margin: 0 auto 2px;
+    }
+    .char-worker .cw-tie {
+      width: 0; height: 0; margin: 0 auto;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 12px solid #b86040;
+    }
+    .char-worker .cw-body {
+      width: 24px; height: 24px;
+      background: linear-gradient(135deg, #5a7a9a, #4a6a8a);
+      border-radius: 4px; margin: 0 auto;
+      position: relative;
+    }
+
+    /* --- 更多装饰动画 --- */
+
+    /* 闪光星点 */
+    .twinkle-star {
+      position: absolute; pointer-events: none;
+      width: 0; height: 0;
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+    .twinkle-star::before, .twinkle-star::after {
+      content: ''; position: absolute;
+      background: rgba(240,200,140,0.7);
+    }
+    .twinkle-star::before {
+      width: 10px; height: 2px;
+      transform: translate(-5px, 0);
+    }
+    .twinkle-star::after {
+      width: 2px; height: 10px;
+      transform: translate(0, -5px);
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0.2; }
+      50% { transform: scale(1.2) rotate(45deg); opacity: 0.9; }
+    }
+
+    /* 纸飞机 */
+    .paper-plane {
+      position: absolute; pointer-events: none;
+      width: 20px; height: 8px;
+      background: rgba(220,190,150,0.3);
+      clip-path: polygon(0 50%, 100% 0, 80% 50%, 100% 100%);
+      animation: planeFly 8s linear infinite;
+    }
+    @keyframes planeFly {
+      0% { transform: translate(-60px, 80px) rotate(-15deg); opacity: 0; }
+      15% { opacity: 0.3; }
+      85% { opacity: 0.2; }
+      100% { transform: translate(110vw, -60px) rotate(10deg); opacity: 0; }
+    }
+
+    /* 热气球 */
+    .hot-air-balloon {
+      position: absolute; pointer-events: none;
+      opacity: 0.15;
+      animation: balloonRise 16s ease-in-out infinite;
+    }
+    .balloon-env {
+      width: 36px; height: 42px;
+      background: linear-gradient(180deg, #e8b888 0%, #d4895a 30%, #c07048 100%);
+      border-radius: 50% 50% 30% 30%;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .balloon-env::after {
+      content: '';
+      position: absolute; left: 6px; top: 8px;
+      width: 10px; height: 14px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+    }
+    .balloon-basket {
+      width: 14px; height: 10px;
+      background: #a07050;
+      border-radius: 0 0 3px 3px;
+      margin: 0 auto;
+      animation: basketSwing 2s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    .balloon-rope {
+      width: 1px; height: 8px;
+      background: #8b6a50;
+      margin: 0 auto;
+    }
+    @keyframes balloonRise {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(-120vh) translateX(80px); }
+    }
+    @keyframes basketSwing {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* --- 移动端减弱动画 --- */
+    @media (max-width: 768px) {
+      .float-item  { opacity: 0.1 !important; }
+      .cloud       { opacity: 0.35 !important; }
+      .bg-mountains { height: 25vh; }
+      .sun-glow    { width: 120px; height: 120px; top: -30px; }
+      .particle    { display: none; }
+      .falling-leaf { display: none; }
+      .water-ripple { display: none; }
+      .float-bird  { display: none; }
+      .bg-character { display: none; }
+      .paper-plane { display: none; }
+      .twinkle-star { display: none; }
+      .hero-avatar-wrap { transform: scale(0.85); }
+      .section-mascot { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================ -->
+  <!--  背景场景 — 山水 · 云雾 · 读书 · 财务 · 自然 元素流动              -->
+  <!-- ================================================================ -->
+  <div class="bg-scene">
+
+    <!-- 太阳光晕 -->
+    <div class="sun-glow"></div>
+
+    <!-- 远山 -->
+    <div class="bg-mountains">
+      <div class="mountain m1"></div>
+      <div class="mountain m2"></div>
+      <div class="mountain m3"></div>
+      <div class="mountain m4"></div>
+    </div>
+
+    <!-- 云雾 -->
+    <div class="bg-clouds">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+    </div>
+
+    <!-- 流水波纹 -->
+    <div class="water-ripple"></div>
+    <div class="water-ripple"></div>
+    <div class="water-ripple"></div>
+
+    <!-- 漂浮主题元素 -->
+    <div class="floating-elements">
+      <!-- 读书：书本 -->
+      <div class="float-item float-book fi1"></div>
+      <div class="float-item float-book fi4"></div>
+      <div class="float-item float-book fi7"></div>
+      <!-- 财务：柱状图 -->
+      <div class="float-item float-chart fi2">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <div class="float-item float-chart fi5">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      </div>
+      <!-- 财务：算盘珠 -->
+      <div class="float-item float-abacus fi8">
+        <div class="bead-row"><div class="bead"></div><div class="bead"></div><div class="bead"></div></div>
+        <div class="bead-row"><div class="bead"></div><div class="bead"></div><div class="bead"></div></div>
+      </div>
+      <!-- 自然：树叶 -->
+      <div class="float-item float-leaf fi3"></div>
+      <div class="float-item float-leaf fi6"></div>
+      <div class="float-item float-leaf fi9"></div>
+      <!-- 自然：飞鸟 -->
+      <div class="float-item float-bird" style="top:12%;left:35%;animation-duration:18s;"></div>
+      <div class="float-item float-bird" style="top:22%;left:48%;animation-duration:22s;animation-delay:-5s;"></div>
+    </div>
+
+    <!-- 光粒子 -->
+    <div class="bg-particles">
+      <div class="particle p1"></div>
+      <div class="particle p2"></div>
+      <div class="particle p3"></div>
+      <div class="particle p4"></div>
+      <div class="particle p5"></div>
+      <div class="particle p6"></div>
+      <div class="particle p7"></div>
+      <div class="particle p8"></div>
+      <div class="particle p9"></div>
+      <div class="particle p10"></div>
+    </div>
+
+    <!-- 枫叶飘落 -->
+    <div class="falling-leaf lf1"></div>
+    <div class="falling-leaf lf2"></div>
+    <div class="falling-leaf lf3"></div>
+    <div class="falling-leaf lf4"></div>
+    <div class="falling-leaf lf5"></div>
+    <div class="falling-leaf lf6"></div>
+
+    <!-- 背景动画人物 -->
+    <div class="bg-character char-reader" style="top:18%;left:8%;animation-delay:0s;animation-duration:22s;">
+      <div class="cr-head"></div>
+      <div class="cr-book"></div>
+      <div class="cr-body"></div>
+    </div>
+    <div class="bg-character char-reader" style="top:55%;right:6%;animation-delay:-7s;animation-duration:24s;opacity:0.09;transform:scale(0.8);">
+      <div class="cr-head"></div>
+      <div class="cr-book"></div>
+      <div class="cr-body"></div>
+    </div>
+    <div class="bg-character char-worker" style="top:35%;right:10%;animation-delay:-12s;animation-duration:26s;">
+      <div class="cw-head"></div>
+      <div class="cw-tie"></div>
+      <div class="cw-body"></div>
+    </div>
+
+    <!-- 闪光星点 -->
+    <div class="twinkle-star" style="top:10%;left:25%;animation-delay:0s;"></div>
+    <div class="twinkle-star" style="top:28%;left:70%;animation-delay:-0.8s;"></div>
+    <div class="twinkle-star" style="top:45%;left:15%;animation-delay:-1.6s;"></div>
+    <div class="twinkle-star" style="top:65%;left:80%;animation-delay:-2.4s;"></div>
+    <div class="twinkle-star" style="top:75%;left:45%;animation-delay:-3.2s;"></div>
+
+    <!-- 纸飞机 -->
+    <div class="paper-plane" style="top:20%;left:-30px;animation-delay:0s;"></div>
+    <div class="paper-plane" style="top:50%;left:-30px;animation-delay:-3s;animation-duration:10s;"></div>
+
+    <!-- 热气球 -->
+    <div class="hot-air-balloon" style="top:80%;left:8%;animation-delay:0s;">
+      <div class="balloon-env"></div>
+      <div class="balloon-rope"></div>
+      <div class="balloon-basket"></div>
+    </div>
+    <div class="hot-air-balloon" style="top:50%;right:6%;animation-delay:-8s;animation-duration:18s;opacity:0.1;">
+      <div class="balloon-env"></div>
+      <div class="balloon-rope"></div>
+      <div class="balloon-basket"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== 导航栏 ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">一水说</a>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#timeline">成长时间线</a></li>
+        <li><a href="#achievements">个人成果</a></li>
+        <li><a href="#products">产品展示</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <!-- 个人照片 + 动画光环 -->
+    <div class="hero-avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img src="images/个人照片.png" alt="一水说" class="hero-avatar-img">
+      <div class="avatar-sparkle s1"></div>
+      <div class="avatar-sparkle s2"></div>
+      <div class="avatar-sparkle s3"></div>
+      <div class="avatar-sparkle s4"></div>
+    </div>
+    <h1>一水说</h1>
+    <p class="tagline">985MBA · 注会 · 高会 · 人力师</p>
+    <div class="badges">
+      <span class="badge">带 20+ 财务BP</span>
+      <span class="badge">管理 30 家公司</span>
+      <span class="badge">一对一辅导</span>
+    </div>
+    <p style="max-width:560px;margin:0 auto 8px;color:#666;font-size:0.95rem;">
+      日常分享：读书心得 ｜ 每周成长复盘 ｜ 职场深度思考
+    </p>
+    <p style="max-width:560px;margin:0 auto 24px;color:#555;font-size:0.95rem;">
+      专注财务BP职业发展，助你提升核心竞争力，顺利就业
+    </p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">预约辅导</a>
+      <a href="#about" class="btn btn-outline">了解更多</a>
+    </div>
+  </section>
+
+  <!-- ===== 关于我 ===== -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-mascot">
+          <span class="mascot-face"><span class="mascot-blush l"></span><span class="mascot-blush r"></span></span>
+          <span class="mascot-glass"></span>
+        </span>关于我
+      </h2>
+      <p class="section-subtitle">用专业与经验，帮助你走得更远</p>
+      <div class="about-content">
+        <div class="about-photo">
+          <div class="about-photo-frame">
+            <img src="images/个人照片.png" alt="一水说" class="about-photo-img">
+          </div>
+        </div>
+        <div class="about-text">
+          <p>
+            你好，我是<strong>一水说</strong>。985高校MBA毕业，拥有注册会计师、高级会计师、人力资源管理师等多项专业资质。深耕财务领域多年，积累了丰富的实战经验。
+          </p>
+          <p>
+            目前带领 <strong>20+ 人财务BP团队</strong>，统筹管理 <strong>30 家公司的财务工作</strong>，涵盖预算管理、成本控制、经营分析、业绩筹划等核心模块。在组织搭建、人才梯队培养、跨部门协同方面形成了自己的一套方法论。
+          </p>
+          <p>
+            业余时间，我坚持阅读与深度思考，每周撰写成长复盘笔记，并乐于将这些沉淀分享出来。我相信：<strong>财务BP不只是数字的搬运工，更是业务的价值伙伴。</strong>
+          </p>
+          <p>
+            如果你希望在财务BP领域快速成长，或者正在求职路上需要指导，欢迎与我交流。我可以提供<strong>一对一辅导</strong>，帮助你梳理职业方向、优化简历、提升面试表现，顺利拿到心仪offer。
+          </p>
+        </div>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="num">985</div>
+          <div class="label">MBA 学历</div>
+        </div>
+        <div class="highlight-item">
+          <div class="num">20+</div>
+          <div class="label">带领财务BP</div>
+        </div>
+        <div class="highlight-item">
+          <div class="num">30</div>
+          <div class="label">管理公司数</div>
+        </div>
+        <div class="highlight-item">
+          <div class="num">3</div>
+          <div class="label">专业资质</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 成长时间线 ===== -->
+  <section class="timeline" id="timeline">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-mascot" style="animation-delay:-0.6s;">
+          <span class="mascot-face"><span class="mascot-blush l"></span><span class="mascot-blush r"></span></span>
+          <span class="mascot-pencil"></span>
+        </span>个人成长时间线
+      </h2>
+      <p class="section-subtitle">每一段经历，都是向上的阶梯</p>
+      <div class="timeline-container">
+
+        <div class="tl-item">
+          <div class="tl-year">2012 年</div>
+          <div class="tl-title">财务专业本科毕业</div>
+          <div class="tl-desc">系统学习会计、审计、财务管理等专业知识，打下扎实基础，以优异成绩毕业并获得优秀毕业生称号。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2013 — 2015 年</div>
+          <div class="tl-title">进入大型企业从事财务核算</div>
+          <div class="tl-desc">从基础核算做起，快速掌握全盘账务处理流程，两年内成长为业务骨干，积累了丰富的账务实操经验。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2016 — 2017 年</div>
+          <div class="tl-title">拿下注会 + 高会，转型财务BP</div>
+          <div class="tl-desc">在工作的同时通过注册会计师和高级会计师考试，正式从核算岗转型为业务财务伙伴（BP），开始深入业务前端。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2018 — 2020 年</div>
+          <div class="tl-title">考入 985 MBA，晋升团队管理岗</div>
+          <div class="tl-desc">一边攻读MBA深造管理知识，一边晋升为财务BP团队负责人，开始搭建和管理专业团队，同时考取人力资源管理师。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2021 — 2023 年</div>
+          <div class="tl-title">管理 30 家公司，带队突破</div>
+          <div class="tl-desc">全面负责 30 家公司的财务BP工作，带领 20+ 人团队实现业绩目标，形成成熟的管理体系和人才培养机制。</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2024 年 — 至今</div>
+          <div class="tl-title">打造个人品牌，开启一对一辅导</div>
+          <div class="tl-desc">通过公众号、抖音视频号分享读书心得与职场思考，正式开启财务BP一对一辅导服务，帮助更多财务人成长与就业。</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 个人成果 ===== -->
+  <section class="achievements" id="achievements">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-mascot" style="animation-delay:-1.2s;">
+          <span class="mascot-face"><span class="mascot-blush l"></span><span class="mascot-blush r"></span></span>
+          <span class="mascot-abacus"><span class="ma-bead"></span><span class="ma-bead"></span><span class="ma-bead"></span></span>
+        </span>个人成果
+      </h2>
+      <p class="section-subtitle">用结果说话，沉淀可复用的方法论</p>
+      <div class="ach-grid">
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F4CA;</div>
+          <h3>财务BP团队体系搭建</h3>
+          <p>从 0 到 1 搭建财务BP团队，建立标准化工作流程、人才选拔机制与绩效考核体系，覆盖 30 家公司业务需求。</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F4B0;</div>
+          <h3>年降本增效超千万</h3>
+          <p>通过精细化预算管理与成本分析，推动多项降本举措落地，累计为公司节省成本超 2000 万元。</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F4DA;</div>
+          <h3>读书笔记 200+ 篇</h3>
+          <p>坚持每周阅读与输出，累计撰写读书笔记与复盘文章超过 200 篇，覆盖管理、财务、心理学、商业等多个领域。</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F393;</div>
+          <h3>辅导学员 100+ 人</h3>
+          <p>通过一对一辅导帮助 100+ 位财务人优化职业规划、提升面试能力，学员offer获取率超过 85%。</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F3C6;</div>
+          <h3>三项权威资质证书</h3>
+          <p>持有注册会计师（CPA）、高级会计师、人力资源管理师三项权威资质，财务+人力双重专业背书。</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">&#x1F4A1;</div>
+          <h3>公众号 & 视频号运营</h3>
+          <p>持续输出高质量内容，分享财务BP实战经验与个人成长心得，积累了忠实的读者和观众群体。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 产品展示 ===== -->
+  <section class="products" id="products">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-mascot" style="animation-delay:-1.8s;">
+          <span class="mascot-face"><span class="mascot-blush l"></span><span class="mascot-blush r"></span></span>
+          <span class="mascot-book"></span>
+        </span>产品展示
+      </h2>
+      <p class="section-subtitle">精选内容与服务，总有一款适合你</p>
+      <div class="prod-grid">
+
+        <div class="prod-card">
+          <div class="prod-video">
+            <!-- ================================================ -->
+            <!--  B站视频嵌入方法：                                   -->
+            <!--  1. 打开B站视频页面，点击"分享"按钮                    -->
+            <!--  2. 复制"嵌入代码"，粘贴到下面替换 <span> 那一行        -->
+            <!--  示例: <iframe src="//player.bilibili.com/player.html?bvid=BV1xx411x7x7" ...></iframe> -->
+            <!-- ================================================ -->
+            <span>📹 B站视频：复制嵌入代码替换此处</span>
+          </div>
+          <div class="prod-info">
+            <h3>财务BP面试通关指南</h3>
+            <p>从简历优化到面试话术，带你掌握财务BP求职的核心技巧，轻松应对各类面试场景。</p>
+            <span class="prod-tag">求职辅导</span>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-video">
+            <!-- B站视频：打开视频 → 分享 → 复制嵌入代码 → 粘贴到这里 -->
+            <span>📹 B站视频：复制嵌入代码替换此处</span>
+          </div>
+          <div class="prod-info">
+            <h3>每周成长复盘精选</h3>
+            <p>本周的思考与沉淀，带你一起回顾工作与生活中的关键收获，养成持续复盘的好习惯。</p>
+            <span class="prod-tag">成长复盘</span>
+          </div>
+        </div>
+
+        <div class="prod-card">
+          <div class="prod-video">
+            <!-- B站视频：打开视频 → 分享 → 复制嵌入代码 → 粘贴到这里 -->
+            <span>📹 B站视频：复制嵌入代码替换此处</span>
+          </div>
+          <div class="prod-info">
+            <h3>读书心得深度分享</h3>
+            <p>每期精读一本好书，拆解核心观点并结合实际工作场景，帮你把知识转化为行动力。</p>
+            <span class="prod-tag">读书分享</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系我 ===== -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <h2 class="section-title">
+        <span class="section-mascot" style="animation-delay:-2.4s;">
+          <span class="mascot-face"><span class="mascot-blush l"></span><span class="mascot-blush r"></span></span>
+          <span class="mascot-pencil"></span>
+        </span>联系我
+      </h2>
+      <p class="section-subtitle">有任何问题或想预约辅导，欢迎随时联系</p>
+      <div class="contact-wrapper">
+
+        <!-- ============ 联系表单 ============ -->
+        <!--
+          表单使用 Formspree 免费服务，步骤：
+          1. 打开 https://formspree.io 注册免费账号
+          2. 创建新表单，获取你的 form endpoint (类似 https://formspree.io/f/xxxxx)
+          3. 替换下面 action 中的地址
+        -->
+        <form id="contactForm" action="https://formspree.io/f/meevbrqw" method="POST">
+          <div class="form-group">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" placeholder="请输入你的称呼" required>
+          </div>
+          <div class="form-group">
+            <label for="email">邮箱</label>
+            <input type="email" id="email" name="email" placeholder="请输入你的邮箱地址" required>
+          </div>
+          <div class="form-group">
+            <label for="message">留言内容</label>
+            <textarea id="message" name="message" placeholder="请描述你想咨询的问题或辅导需求…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">发送消息</button>
+          <p id="formMsg" style="margin-top:12px;font-size:0.88rem;text-align:center;"></p>
+        </form>
+
+        <!-- ============ 联系信息 ============ -->
+        <div class="contact-info">
+          <h3>你也可以通过这些方式找到我</h3>
+          <p>关注我的公众号和抖音视频号，获取最新的分享内容与职场洞察。</p>
+
+          <div class="social-links">
+            <!-- 公众号 -->
+            <div class="social-link" id="wechatBox" style="flex-direction:column;align-items:flex-start;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span class="s-icon">💬</span>
+                <div>
+                  <div class="s-label">微信公众号</div>
+                  <div class="s-desc">搜索关注：窗边有朵花</div>
+                </div>
+              </div>
+              <img src="images/窗边有朵花公众号二维码.jpg" alt="公众号二维码" style="width:160px;border-radius:8px;margin-top:12px;">
+            </div>
+
+            <!-- 抖音 -->
+            <a href="https://v.douyin.com/KCBFiQV0jb8/" class="social-link" target="_blank">
+              <span class="s-icon">🎵</span>
+              <div>
+                <div class="s-label">抖音视频号</div>
+                <div class="s-desc">点击链接查看我的抖音作品</div>
+              </div>
+            </a>
+
+            <!-- 邮箱 -->
+            <a href="mailto:391735071@qq.com" class="social-link">
+              <span class="s-icon">📧</span>
+              <div>
+                <div class="s-label">电子邮箱</div>
+                <div class="s-desc">391735071@qq.com</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2026 一水说 · 用专业照亮你的财务BP之路</p>
+  </footer>
+
+  <!-- ===== 返回顶部按钮 ===== -->
+  <button class="back-top" id="backTop" aria-label="返回顶部">&#8593;</button>
+
+  <script>
+    // ===== 移动端菜单 =====
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ===== 返回顶部 =====
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== 背景视差：鼠标微动效果 =====
+    (function() {
+      const scene = document.querySelector('.bg-scene');
+      const mountains = document.querySelector('.bg-mountains');
+      const clouds = document.querySelector('.bg-clouds');
+      const floatingItems = document.querySelectorAll('.float-item');
+      const sunGlow = document.querySelector('.sun-glow');
+      if (!scene) return;
+
+      let mx = 0, my = 0;
+      let cx = 0, cy = 0;
+
+      document.addEventListener('mousemove', function(e) {
+        mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      // 移动端触摸
+      document.addEventListener('touchmove', function(e) {
+        var t = e.touches[0];
+        mx = (t.clientX / window.innerWidth  - 0.5) * 2;
+        my = (t.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      function animate() {
+        cx += (mx - cx) * 0.03;
+        cy += (my - cy) * 0.03;
+
+        if (mountains) {
+          mountains.style.transform = 'translateX(' + (cx * 8) + 'px)';
+        }
+        if (clouds) {
+          clouds.style.transform = 'translateX(' + (cx * 15) + 'px) translateY(' + (cy * 5) + 'px)';
+        }
+        if (sunGlow) {
+          sunGlow.style.transform = 'translateX(' + (cx * 20) + 'px) translateY(' + (cy * 12) + 'px)';
+        }
+        floatingItems.forEach(function(item, i) {
+          var factor = (i % 3) + 1;
+          item.style.transform = 'translateX(' + (cx * 10 * factor) + 'px) translateY(' + (cy * 8 * factor) + 'px)';
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ===== 表单提交处理 =====
+    // Formspree 会自动处理，这里做前端提示
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          formMsg.style.color = '#c9764a';
+          formMsg.textContent = '消息已发送成功，我会尽快回复你！';
+          form.reset();
+        } else {
+          throw new Error('发送失败');
+        }
+      } catch (err) {
+        formMsg.style.color = '#e74c3c';
+        formMsg.textContent = '发送失败，请直接发送邮件至 391735071@qq.com';
+      }
+    });
+  </script>
+
+</body>
+</html>
